@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /demo-build.json
+
+Sitemap: https://serdarsalim.com/sitemap.xml
