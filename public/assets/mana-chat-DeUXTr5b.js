@@ -1,4 +1,4 @@
-import{g as w}from"./grocery-emoji-Ca8ru5XQ.js";import{B as l,C as d,b as k}from"./about-content-DoYlAav8.js";import{t as n,OWNER_LOGIN as $}from"./tables-D2emgc0r.js";import{now as b}from"./db-DHWx8Fue.js";import{k as g,l as f}from"./been-to-Ca37nsVI.js";import{D as H,a as m,b as o}from"./mana-app-CTHnoVgA.js";import"./index-DBZSdBdO.js";import"./models-Degngbrk.js";const h=e=>k.find(t=>t.name===e);function x(e){const a=e.match(/\b(?:add|put|buy|get)\s+(.+?)(?:\s+(?:to|on|onto|in)\s+(?:the\s+|my\s+)?(?:shopping|grocery|groceries)(?:\s+list)?)?\s*[.!?]*$/i)?.[1]?.replace(/^(?:some|a|an)\s+/i,"").trim();return a&&a.length<=40?a:null}function W(e){const a=(e.match(/\b(?:add|create|new)\s+(?:a\s+)?(?:task|to-?do)\s*:?\s*(?:to\s+)?(.+?)\s*[.!?]*$/i)??e.match(/\b(?:remind me to|i need to)\s+(.+?)\s*[.!?]*$/i))?.[1]?.replace(/\s+(?:to|for)\s+(?:this|the)\s+week$/i,"").trim();return a&&a.length<=80?a:null}const u=e=>e.charAt(0).toUpperCase()+e.slice(1);function v(e){const t=u(e);if(n.grocery.where(i=>i.list==="grocery"&&i.status==="shopping"&&i.name.toLowerCase()===t.toLowerCase()).length)return{text:`${t} is already on the shopping list. Open **Shopping** to see it.
+import{g as w}from"./grocery-emoji-Ca8ru5XQ.js";import{B as l,C as d,b as k}from"./about-content-TPtbpYcq.js";import{t as n,OWNER_LOGIN as $}from"./tables-D2emgc0r.js";import{now as b}from"./db-DHWx8Fue.js";import{k as g,l as f}from"./been-to-bIB5Vt1F.js";import{D as H,a as m,b as o}from"./mana-app-DCs_XabA.js";import"./index-CkXwcfKd.js";import"./models-Degngbrk.js";const h=e=>k.find(t=>t.name===e);function x(e){const a=e.match(/\b(?:add|put|buy|get)\s+(.+?)(?:\s+(?:to|on|onto|in)\s+(?:the\s+|my\s+)?(?:shopping|grocery|groceries)(?:\s+list)?)?\s*[.!?]*$/i)?.[1]?.replace(/^(?:some|a|an)\s+/i,"").trim();return a&&a.length<=40?a:null}function W(e){const a=(e.match(/\b(?:add|create|new)\s+(?:a\s+)?(?:task|to-?do)\s*:?\s*(?:to\s+)?(.+?)\s*[.!?]*$/i)??e.match(/\b(?:remind me to|i need to)\s+(.+?)\s*[.!?]*$/i))?.[1]?.replace(/\s+(?:to|for)\s+(?:this|the)\s+week$/i,"").trim();return a&&a.length<=80?a:null}const u=e=>e.charAt(0).toUpperCase()+e.slice(1);function v(e){const t=u(e);if(n.grocery.where(i=>i.list==="grocery"&&i.status==="shopping"&&i.name.toLowerCase()===t.toLowerCase()).length)return{text:`${t} is already on the shopping list. Open **Shopping** to see it.
 
 ${o("What's on my shopping list?","Who's Serdar?")}`};const s=n.grocery.all().reduce((i,c)=>Math.max(i,c.sort_order),-1);return n.grocery.insert({name:t,status:"shopping",quantity:null,category:null,notes:null,added_by:$,added_at:b(),bought_at:null,used_at:null,shelf_life_days:null,emoji:w(t,null),sort_order:s+1,list:"grocery"}),typeof window<"u"&&window.dispatchEvent(new CustomEvent("mana:shopping-changed",{detail:{list:"grocery"}})),{text:`Added ${t.toLowerCase()} to Shopping. Open **Shopping** in Tools and it's at the bottom of the list.
 
@@ -37,9 +37,9 @@ ${o("Can I get Mana?","What are my goals this week?","Who's Serdar?")}`})},{id:"
 - **steaksauce**: ${h("steaksauce").subtitle.toLowerCase()}
 - **Mana**: me. ${h("Mana").subtitle}
 
-${o("What's Autotakt?","What is steaksauce?","What is Mana?")}`})},{id:"work",match:/\b(work|job|career|twitter|experience|automation|engineer\w*|cv|resume|hire|consult\w*)\b/i,reply:()=>({text:`${l.paragraphs[1]} ${l.paragraphs[2]}
+${o("What's Autotakt?","What is steaksauce?","What is Mana?")}`})},{id:"work",match:/\b(work|job|career|twitter|experience|automation|engineer\w*|cv|resume|hire|consult\w*)\b/i,reply:()=>({text:`${l.paragraphs[0]} ${l.paragraphs[2]}
 
-${o("What's he building?","How do I reach him?")}`})},{id:"travel",match:/\b(travel\w*|countr(y|ies)|been|visited|trips?)\b/i,reply:()=>T()},{id:"where",match:/\bwhere\b.*\b(live|based|from|is he)\b|\bmalaysia\b|\bputrajaya\b|\baustria\b|\bt(ü|u)rkiye\b|\bturkey\b/i,reply:()=>({text:`He was born in Türkiye, grew up in Austria, spent a decade in Ireland with Twitter, and lives in Malaysia now. ${d.lead}
+${o("What's he building?","How do I reach him?")}`})},{id:"travel",match:/\b(travel\w*|countr(y|ies)|been|visited|trips?)\b/i,reply:()=>T()},{id:"where",match:/\bwhere\b.*\b(live|based|from|is he)\b|\bmalaysia\b|\bputrajaya\b|\baustria\b|\bt(ü|u)rkiye\b|\bturkey\b/i,reply:()=>({text:`He's Turkish, grew up in Austria, spent almost a decade in Ireland with Twitter, and lives in Putrajaya, Malaysia now. ${d.lead}
 
 ${o("How do I reach him?","Where has he been?")}`})},{id:"faith",match:/\b(muslim|islam\w*|faith|religio\w*|god|allah|quran|qur'an|pray\w*)\b/i,reply:()=>({text:`${l.paragraphs[3]}
 
@@ -53,9 +53,9 @@ ${o("Who's Serdar?","How do I reach him?")}`})},{id:"contact",match:/\b(contact|
 
 ${d.lead}
 
-${o("What's he building?","Can I get Mana?")}`})},{id:"who",match:/\bwho\b|\bserdar\b|\babout (him|you)\b|\bbio\b|tell me about/i,reply:()=>({text:`${l.paragraphs[0]}
+${o("What's he building?","Can I get Mana?")}`})},{id:"who",match:/\bwho\b|\bserdar\b|\babout (him|you)\b|\bbio\b|tell me about/i,reply:()=>({text:`${l.paragraphs[2]}
 
-${l.paragraphs[1]} ${l.paragraphs[2]}
+${l.paragraphs[0]} ${l.paragraphs[1]}
 
 ${o("What's he building?","Where does he live?","How do I reach him?")}`})},{id:"hello",match:/^(hi|hey|hello|yo|hiya|salam|selam|merhaba|assalamu?\s*alaikum|good (morning|afternoon|evening))\b/i,reply:()=>({text:`Hello! Ask me about Serdar, or try one of the tools from here.
 
